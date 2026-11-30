@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-TW" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
@@ -343,7 +343,20 @@
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5">結合企管系數據分析與醫美第一線實務經驗的深度專案研究</p>
           </div>
         </div>
-        <span class="text-xs font-medium px-3 py-1 rounded-full bg-primary-50 text-primary-700 border border-primary-200">
+        <div class="flex items-center gap-2 flex-wrap">
+          <a href="#project-medical-aesthetic" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-primary-600 text-white shadow-xs hover:bg-primary-700 transition-all">
+            <i class="fa-solid fa-file-lines text-xs"></i>
+            <span>專案 01：醫美市場趨勢分析</span>
+          </a>
+          <a href="#project-break-even-calculator" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100 transition-all">
+            <i class="fa-solid fa-calculator text-xs text-emerald-600"></i>
+            <span>專案 02：損益兩平動態試算機</span>
+          </a>
+          <a href="./calculator.html" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-xs hover:from-emerald-700 hover:to-teal-700 transition-all">
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            <span>開啟獨立試算機頁面</span>
+          </a>
+        </div><span class="text-xs font-medium px-3 py-1 rounded-full bg-primary-50 text-primary-700 border border-primary-200">
           作品庫持續更新中
         </span>
       </div>
@@ -365,6 +378,11 @@
             <span class="px-2.5 py-1 rounded-md bg-purple-100 text-purple-800 text-xs font-semibold">
               診所營運策略洞察
             </span>
+            <!-- Project 1 Top Quick-Link Button to Project 2 / Calculator -->
+            <a href="./calculator.html" target="_blank" class="ml-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-all transform hover:-translate-y-0.5">
+              <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+              <span>在獨立新頁面開啟「專案02：損益兩平試算機」</span>
+            </a>
           </div>
 
           <h3 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
@@ -707,6 +725,148 @@
           </div>
         </div>
 
+      
+        <!-- Project 1 Bottom Navigation Box to Project 2 & Calculator -->
+        <div class="mt-6 p-4 sm:p-5 rounded-xl bg-gradient-to-r from-emerald-50 via-teal-50 to-sky-50 border border-emerald-200/90 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="space-y-1 text-center sm:text-left">
+            <div class="flex items-center justify-center sm:justify-start gap-2">
+              <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-bold">延伸專案成果</span>
+              <h4 class="text-sm sm:text-base font-bold text-slate-900">
+                專案作品 02：醫美診所經營損益兩平（Break-Even）X 獲利敏感度動態試算機
+              </h4>
+            </div>
+            <p class="text-xs text-slate-600">
+              結合企管 CVP 決策模型與 Chart.js 動態折線圖，模擬台灣/韓國/中國醫美客單價與損益平衡門檻。
+            </p>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0 flex-wrap justify-center">
+            <a href="#project-break-even-calculator" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-xs shadow-2xs transition-all">
+              <i class="fa-solid fa-arrow-down text-xs"></i>
+              <span>查看專案 02 摘要</span>
+            </a>
+            <a href="./calculator.html" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-emerald-600/25 transition-all transform hover:-translate-y-0.5">
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+              <span>開啟試算機 (獨立頁面)</span>
+            </a>
+          </div>
+        </div>
+</article>
+
+      <!-- PROJECT 02: 醫美診所經營損益兩平 X 獲利敏感度動態試算機 -->
+      <article id="project-break-even-calculator" class="bg-slate-50/70 border border-slate-200 rounded-2xl p-5 sm:p-7 space-y-6 transition-all hover:border-emerald-300 mt-8">
+        <!-- Project Title & Badges -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-600 text-white text-xs font-bold tracking-wide">
+                專案作品 02
+              </span>
+              <span class="px-2.5 py-1 rounded-md bg-sky-100 text-sky-800 text-xs font-semibold">
+                醫美 CVP 財務決策模型
+              </span>
+              <span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 text-xs font-semibold">
+                獲利敏感度動態試算
+              </span>
+              <span class="px-2.5 py-1 rounded-md bg-indigo-100 text-indigo-800 text-xs font-semibold">
+                現代 Web 互動儀表板
+              </span>
+            </div>
+            <!-- Quick Back to Project 1 -->
+            <a href="#project-medical-aesthetic" class="text-xs text-slate-500 hover:text-primary-600 flex items-center gap-1 font-medium">
+              <i class="fa-solid fa-arrow-up text-[10px]"></i>
+              <span>返回專案 01</span>
+            </a>
+          </div>
+
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+            醫美診所商業經營損益兩平（Break-Even）X 獲利敏感度動態試算機
+          </h3>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed text-justify">
+            立足於企業管理核心「成本-數量-利潤（Cost-Volume-Profit, CVP）」理論架構，結合醫美第一線實務與現代前端資料視覺化開發之營運決策工具。針對「台灣醫美診所（微整/輕醫美）」、「韓國醫美觀光診所」與「中國連鎖輕醫美」等真實商業情境，模擬療程客單價、原廠針劑醫療耗損與門市固定租金薪資對損益兩平門檻（BEP）及安全邊際率（Margin of Safety）之影響，並透過 AI 智能推演動態產出具體可行的定價與節流決策建議。
+          </p>
+        </div>
+
+        <!-- 4 Key Stat Metrics -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Metric 1 -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200/90 shadow-2xs space-y-1.5 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-medium text-slate-500 flex items-center justify-between">
+                <span>微整損益兩平點 (BEP)</span>
+                <i class="fa-solid fa-scale-balanced text-sky-500"></i>
+              </div>
+              <div class="text-2xl font-extrabold text-slate-900 mt-1">30 堂/月</div>
+              <p class="text-xs text-slate-600 mt-1">門市日銷僅需約 1 位療程顧客即可保本</p>
+            </div>
+            <div class="pt-2 border-t border-slate-100 mt-2 text-[11px] text-slate-400">
+              固定租金與全職薪資 NT$ 120,000
+            </div>
+          </div>
+
+          <!-- Metric 2 -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200/90 shadow-2xs space-y-1.5 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-medium text-slate-500 flex items-center justify-between">
+                <span>保本月營業額</span>
+                <i class="fa-solid fa-coins text-amber-500"></i>
+              </div>
+              <div class="text-2xl font-extrabold text-slate-900 mt-1">NT$ 150,000</div>
+              <p class="text-xs text-slate-600 mt-1">邊際貢獻率高達 80.0% 營收效率</p>
+            </div>
+            <div class="pt-2 border-t border-slate-100 mt-2 text-[11px] text-slate-400">
+              平均客單價 ,000 / 針劑耗材 ,000
+            </div>
+          </div>
+
+          <!-- Metric 3 -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200/90 shadow-2xs space-y-1.5 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-medium text-slate-500 flex items-center justify-between">
+                <span>預估月淨利潤</span>
+                <i class="fa-solid fa-arrow-trend-up text-emerald-500"></i>
+              </div>
+              <div class="text-2xl font-extrabold text-emerald-700 mt-1">+NT$ 120,000</div>
+              <p class="text-xs text-slate-600 mt-1">預估 60 堂療程下淨利率高達 40%</p>
+            </div>
+            <div class="pt-2 border-t border-slate-100 mt-2 text-[11px] text-slate-400">
+              安全邊際 50.0% 具極高抗淡季風險韌性
+            </div>
+          </div>
+
+          <!-- Metric 4 -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200/90 shadow-2xs space-y-1.5 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-medium text-slate-500 flex items-center justify-between">
+                <span>技術架構亮點</span>
+                <i class="fa-solid fa-code text-indigo-500"></i>
+              </div>
+              <div class="text-2xl font-extrabold text-indigo-900 mt-1">純前端架構</div>
+              <p class="text-xs text-slate-600 mt-1">Chart.js 動態折線圖 + 即時 AI 診斷</p>
+            </div>
+            <div class="pt-2 border-t border-slate-100 mt-2 text-[11px] text-slate-400">
+              GitHub Pages 零伺服器極速載入
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Action CTA Banner -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="space-y-1 text-center sm:text-left">
+            <h4 class="text-sm sm:text-base font-bold text-slate-900 flex items-center justify-center sm:justify-start gap-2">
+              <i class="fa-solid fa-chart-line text-emerald-600"></i>
+              <span>線上體驗：醫美診所經營損益兩平動態試算機 (獨立全功能頁面)</span>
+            </h4>
+            <p class="text-xs text-slate-500">
+              支援即時拖曳 4 組控制滑桿、動態觀察損益交叉點移動，並查閱自動生成的醫美經營敏感度洞察建議。
+            </p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <a href="./calculator.html" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm shadow-md shadow-emerald-600/25 transition-all transform hover:-translate-y-0.5 cursor-pointer">
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+              <span>在獨立新頁面開啟試算機 🚀</span>
+            </a>
+          </div>
+        </div>
       </article>
     </section>
 
