@@ -1,22 +1,22 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-TW" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>醫美診所商業經營損益兩平（Break-Even）X 獲利敏感度動態試算機 | 企業財務決策儀表板</title>
-  <meta name="description" content="專業醫美診所 CVP 成本-數量-利潤分析與獲利敏感度動態試算工具，提供即時損益兩平點運算、互動圖表與 AI 經營決策建議。">
-  
+  <title>2.0 商業多情境壓力測試 × 促銷折價決策儀表板 | 醫美診所 CVP 旗艦版</title>
+  <meta name="description" content="專業醫美診所 2.0 商業多情境壓力測試與促銷折價決策儀表板，整合 CVP 損益兩平試算、樂觀/基準/悲觀三情境模擬、促銷補償銷量成長率矩陣與一鍵 PDF 評估報告匯出。">
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
+
   <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  
+
   <!-- Google Fonts: Inter & Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+
   <!-- Font Awesome 6 Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
@@ -75,53 +75,103 @@
     input[type=number]::-webkit-outer-spin-button {
       opacity: 1;
     }
+
+    /* Tab 切換動畫 */
+    .tab-panel {
+      animation: fadeSlideIn 0.25s ease-out;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 專業列印與 PDF 匯出排版 CSS */
     @media print {
-      .no-print { display: none !important; }
-      body { background: white !important; }
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11px !important;
+      }
+      header {
+        position: static !important;
+        border-bottom: 2px solid #0f172a !important;
+        box-shadow: none !important;
+      }
+      main {
+        padding: 12px 0 !important;
+        max-width: 100% !important;
+      }
+      /* 列印時強制展開所有頁籤以便輸出完整商業評估報告 */
+      .tab-panel {
+        display: block !important;
+        margin-bottom: 20px !important;
+      }
+      .print-break-before {
+        break-before: page;
+        page-break-before: always;
+      }
+      .print-avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .shadow-sm, .shadow-md, .shadow-xs {
+        box-shadow: none !important;
+      }
     }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans">
 
-  <!-- 頂部導航列 -->
   <!-- 頂部導航列 (完整支援手機版 RWD) -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-        <a href="./index.html" class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-tr from-sky-600 via-indigo-600 to-emerald-600 flex items-center justify-center text-white shadow-md shadow-sky-500/20 hover:scale-105 transition-transform" title="返回履歷首頁">
+        <a href="./index.html" class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-tr from-sky-600 via-indigo-600 to-emerald-600 flex items-center justify-center text-white shadow-md shadow-sky-500/20 hover:scale-105 transition-transform no-print" title="返回履歷首頁">
           <i class="fa-solid fa-notes-medical text-base sm:text-lg"></i>
         </a>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 sm:gap-2">
             <h1 class="text-xs sm:text-base md:text-lg font-bold text-slate-900 tracking-tight truncate">
-              醫美診所損益兩平動態試算機
+              醫美診所商業決策儀表板
             </h1>
-            <span class="hidden md:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200 shrink-0">
-              CVP 決策模型
+            <span class="hidden sm:inline-block text-[11px] font-bold px-2 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-sky-600 text-white shadow-2xs shrink-0">
+              2.0 旗艦版
             </span>
           </div>
-          <p class="text-[11px] text-slate-500 hidden sm:block truncate">Aesthetic Clinic Break-Even & Profit Sensitivity Dynamic Dashboard</p>
+          <p class="text-[11px] text-slate-500 hidden sm:block truncate">2.0 Multi-Scenario Stress Test &amp; Promotion Pricing Decision Dashboard</p>
         </div>
       </div>
 
-      <!-- 右側功能按鍵群組 (手機版自動響應收合文字) -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-        <!-- 返回履歷按鈕 -->
-        <a href="./index.html" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 text-xs font-bold text-primary-700 bg-primary-50 hover:bg-primary-100 border border-primary-200 rounded-lg transition-colors cursor-pointer shadow-2xs">
+      <!-- 右側功能按鍵群組 -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0 no-print">
+        <a href="./index.html" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 text-xs font-bold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-lg transition-colors cursor-pointer shadow-2xs">
           <i class="fa-solid fa-arrow-left text-[11px]"></i>
           <span>返回履歷</span>
         </a>
 
-        <!-- 重設按鍵 -->
         <button id="resetBtn" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 hover:text-slate-900 rounded-lg transition-colors cursor-pointer" title="重設數值">
           <i class="fa-solid fa-arrow-rotate-left text-[11px]"></i>
-          <span class="hidden sm:inline">重設預設值</span>
+          <span class="hidden md:inline">重設預設值</span>
         </button>
 
-        <!-- 列印按鍵 -->
-        <button onclick="window.print()" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer shadow-xs" title="列印報表">
-          <i class="fa-solid fa-print text-[11px]"></i>
-          <span class="hidden sm:inline">列印報表</span>
+        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 text-xs font-bold text-white bg-slate-900 hover:bg-indigo-900 rounded-lg transition-colors cursor-pointer shadow-xs" title="列印或另存為商業決策評估 PDF">
+          <i class="fa-solid fa-file-pdf text-[12px] text-rose-400"></i>
+          <span class="hidden sm:inline">列印 / 另存為商業決策評估 PDF</span>
+          <span class="sm:hidden">匯出 PDF</span>
         </button>
       </div>
     </div>
@@ -130,12 +180,26 @@
   <!-- 主內容區 -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
 
+    <!-- 列印專用報告抬頭 -->
+    <div class="hidden print-only border-b border-slate-300 pb-3 mb-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">商業多情境壓力測試 × 促銷折價決策評估報告</h2>
+          <p class="text-xs text-slate-500">Executive Decision Report — Break-Even, Stress Testing &amp; Promotion Sensitivity</p>
+        </div>
+        <div class="text-right text-xs text-slate-500">
+          <div id="printTimestamp">產出日期：--</div>
+          <div>分析架構：CVP 成本-數量-利潤模型 v2.0</div>
+        </div>
+      </div>
+    </div>
+
     <!-- 商業情境頂部 Banner 與企管指標速覽 -->
-    <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 rounded-2xl p-5 sm:p-6 text-white shadow-sm relative overflow-hidden">
+    <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 rounded-2xl p-5 sm:p-6 text-white shadow-sm relative overflow-hidden print-avoid-break">
       <div class="absolute -right-8 -bottom-8 w-48 h-48 bg-sky-500/10 rounded-full blur-2xl pointer-events-none"></div>
       <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="space-y-1.5">
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <span class="px-2.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300 border border-sky-400/30 text-xs font-semibold">
               目前醫美專案主題
             </span>
@@ -145,12 +209,12 @@
             台灣醫美診所：微整輕醫美 CVP 損益兩平與獲利敏感度試算
           </h2>
           <p class="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
-            以企業管理 CVP（成本-數量-利潤）分析為決策底層架構，動態模擬醫美微整療程平均客單價、原廠針劑醫材耗損與門市固定營運租金對診所淨利與損益兩平門檻（BEP）之影響。
+            以企業策略長（CSO）視角建構 CVP 決策底層，整合「損益兩平動態試算」、「樂觀 / 基準 / 悲觀三情境壓力測試」與「促銷折價補償銷量矩陣」，協助經營者精準評估定價與營運風險。
           </p>
         </div>
 
         <!-- 商業情境切換按鈕 -->
-        <div class="flex flex-wrap md:flex-col gap-2 shrink-0">
+        <div class="flex flex-wrap md:flex-col gap-2 shrink-0 no-print">
           <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">快速載入醫美市場情境：</span>
           <div class="flex flex-wrap gap-1.5">
             <button class="scenario-pill active-pill px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-600 text-white transition-all hover:bg-sky-500 cursor-pointer" data-theme="taiwan">
@@ -181,279 +245,464 @@
           <span class="font-semibold text-white">單位邊際貢獻 ÷ 客單價</span>
         </div>
         <div>
-          <span class="text-slate-400 block text-[11px]">安全邊際率 (MoS%)</span>
-          <span class="font-semibold text-white">(預估療程數 - BEP) ÷ 預估療程數</span>
+          <span class="text-slate-400 block text-[11px]">促銷補償銷量成長率</span>
+          <span class="font-semibold text-white">降價金額 ÷ 折後單位邊際貢獻</span>
         </div>
       </div>
     </div>
 
-    <!-- 主區塊：左側參數控制台 + 右側儀表板 -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- 優雅的頂部分頁切換 (Tab Navigation) -->
+    <div class="bg-white p-1.5 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 no-print">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 flex-1" role="tablist" aria-label="決策儀表板分頁">
+        <button id="tabBtn1" role="tab" aria-selected="true" aria-controls="tabPanel1" class="tab-btn flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-slate-900 text-white shadow-sm">
+          <i class="fa-solid fa-chart-line text-sky-400"></i>
+          <span>頁籤 1：損益兩平動態試算</span>
+        </button>
+        <button id="tabBtn2" role="tab" aria-selected="false" aria-controls="tabPanel2" class="tab-btn flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+          <i class="fa-solid fa-shield-halved text-indigo-500"></i>
+          <span>頁籤 2：促銷折價與多情境壓力測試</span>
+          <span class="px-1.5 py-0.5 text-[10px] font-extrabold rounded bg-indigo-100 text-indigo-700">2.0 NEW</span>
+        </button>
+      </div>
+      <div class="hidden lg:flex items-center gap-2 px-3 text-[11px] text-slate-500 shrink-0">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span>兩頁籤參數即時同步連動</span>
+      </div>
+    </div>
 
-      <!-- 左側：即時經營參數控制台 (5 欄寬) -->
-      <section class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-sm space-y-6">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-          <div class="flex items-center gap-2">
-            <div class="w-7 h-7 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center text-sm font-bold">
-              <i class="fa-solid fa-sliders"></i>
+    <!-- ========================================================= -->
+    <!-- 頁籤 1：損益兩平動態試算                                   -->
+    <!-- ========================================================= -->
+    <div id="tabPanel1" role="tabpanel" aria-labelledby="tabBtn1" class="tab-panel space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- 左側：即時經營參數控制台 (5 欄寬) -->
+        <section class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-sm space-y-6 print-avoid-break">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center text-sm font-bold">
+                <i class="fa-solid fa-sliders"></i>
+              </div>
+              <h3 class="text-base font-bold text-slate-900">即時經營參數控制面板</h3>
             </div>
-            <h3 class="text-base font-bold text-slate-900">即時經營參數控制面板</h3>
+            <span class="text-[11px] text-slate-400 font-medium flex items-center gap-1 no-print">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              滑桿與數值連動
+            </span>
           </div>
-          <span class="text-[11px] text-slate-400 font-medium flex items-center gap-1">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            滑桿與數值連動
+
+          <div class="space-y-5">
+            <!-- 參數 1: 平均售價 (P) -->
+            <div class="space-y-2 p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/70 transition-all focus-within:border-sky-300 focus-within:bg-sky-50/20">
+              <div class="flex items-center justify-between">
+                <label for="priceInput" class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                  <i class="fa-solid fa-tag text-sky-500"></i>
+                  <span>療程商品平均售價 (P)</span>
+                </label>
+                <div class="flex items-center gap-1">
+                  <span class="text-xs text-slate-400 font-medium">NT$</span>
+                  <input type="number" id="priceInput" min="500" max="50000" step="100" value="5000" class="w-28 text-right font-bold text-slate-900 bg-white border border-slate-300 rounded-md px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                </div>
+              </div>
+              <input type="range" id="priceSlider" min="500" max="20000" step="100" value="5000" class="no-print">
+              <div class="flex justify-between text-[11px] text-slate-400">
+                <span>NT$ 500</span>
+                <span class="text-slate-500 font-medium">微整注射 / 輕醫美單次療程均價</span>
+                <span>NT$ 20,000</span>
+              </div>
+            </div>
+
+            <!-- 參數 2: 單位變動成本 (VC) -->
+            <div class="space-y-2 p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/70 transition-all focus-within:border-sky-300 focus-within:bg-sky-50/20">
+              <div class="flex items-center justify-between">
+                <label for="vcInput" class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                  <i class="fa-solid fa-syringe text-amber-500"></i>
+                  <span>單位變動成本 (VC)</span>
+                </label>
+                <div class="flex items-center gap-1">
+                  <span class="text-xs text-slate-400 font-medium">NT$</span>
+                  <input type="number" id="vcInput" min="100" max="20000" step="100" value="1000" class="w-28 text-right font-bold text-slate-900 bg-white border border-slate-300 rounded-md px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                </div>
+              </div>
+              <input type="range" id="vcSlider" min="100" max="8000" step="100" value="1000" class="no-print">
+              <div class="flex justify-between text-[11px] text-slate-400">
+                <span>NT$ 100</span>
+                <span class="text-slate-500 font-medium">包含醫療器具、原廠針劑耗材與術後修復包</span>
+                <span>NT$ 8,000</span>
+              </div>
+            </div>
+
+            <!-- 參數 3: 每月固定成本 (FC) -->
+            <div class="space-y-2 p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/70 transition-all focus-within:border-sky-300 focus-within:bg-sky-50/20">
+              <div class="flex items-center justify-between">
+                <label for="fcInput" class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                  <i class="fa-solid fa-clinic-medical text-indigo-500"></i>
+                  <span>每月固定成本 (FC)</span>
+                </label>
+                <div class="flex items-center gap-1">
+                  <span class="text-xs text-slate-400 font-medium">NT$</span>
+                  <input type="number" id="fcInput" min="10000" max="2000000" step="5000" value="120000" class="w-32 text-right font-bold text-slate-900 bg-white border border-slate-300 rounded-md px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                </div>
+              </div>
+              <input type="range" id="fcSlider" min="20000" max="500000" step="5000" value="120000" class="no-print">
+              <div class="flex justify-between text-[11px] text-slate-400">
+                <span>NT$ 20,000</span>
+                <span class="text-slate-500 font-medium">包含門市租金、全職員工薪資、水電雜費</span>
+                <span>NT$ 500,000</span>
+              </div>
+            </div>
+
+            <!-- 參數 4: 預估月銷售量 (Q) -->
+            <div class="space-y-2 p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/70 transition-all focus-within:border-sky-300 focus-within:bg-sky-50/20">
+              <div class="flex items-center justify-between">
+                <label for="volumeInput" class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                  <i class="fa-solid fa-users text-emerald-500"></i>
+                  <span>預估月客療程數 (Q)</span>
+                </label>
+                <div class="flex items-center gap-1">
+                  <input type="number" id="volumeInput" min="0" max="2000" step="5" value="60" class="w-24 text-right font-bold text-slate-900 bg-white border border-slate-300 rounded-md px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                  <span class="text-xs text-slate-400 font-medium">件/月</span>
+                </div>
+              </div>
+              <input type="range" id="volumeSlider" min="5" max="300" step="5" value="60" class="no-print">
+              <div class="flex justify-between text-[11px] text-slate-400">
+                <span>5 堂</span>
+                <span class="text-slate-500 font-medium">每月預估顧客來診施作療程數</span>
+                <span>300 堂</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 單位毛利結構分析小卡 -->
+          <div class="p-4 rounded-xl bg-gradient-to-br from-slate-50 to-slate-100/90 border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700">單位療程獲利結構剖析</span>
+              <span class="text-[10px] text-slate-400">醫美毛利敏感度</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="bg-white p-2.5 rounded-lg border border-slate-200/80">
+                <span class="text-slate-400 block text-[11px]">單位邊際貢獻 (CM)</span>
+                <div class="text-sm font-bold text-slate-800 mt-0.5" id="unitCmDisplay">NT$ 4,000</div>
+                <span class="text-[10px] text-slate-500">每完成 1 堂扣除醫材之淨貢獻</span>
+              </div>
+              <div class="bg-white p-2.5 rounded-lg border border-slate-200/80">
+                <span class="text-slate-400 block text-[11px]">邊際貢獻率 (CM%)</span>
+                <div class="text-sm font-bold text-sky-700 mt-0.5" id="cmRatioDisplay">80.0%</div>
+                <span class="text-[10px] text-slate-500">醫美微整毛利轉化極高效率</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 右側：三大 KPI 卡片、Chart.js 交叉圖表與 AI 決策摘要區 (7 欄寬) -->
+        <section class="lg:col-span-7 space-y-6">
+
+          <!-- 三大核心 KPI 卡片 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 print-avoid-break">
+            <!-- KPI 1: 損益兩平銷售量 -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-xs font-medium text-slate-500">
+                  <span>損益兩平銷售量</span>
+                  <i class="fa-solid fa-scale-balanced text-sky-500"></i>
+                </div>
+                <div class="mt-2 flex items-baseline gap-1.5">
+                  <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" id="bepVolumeDisplay">30</span>
+                  <span class="text-xs text-slate-500 font-semibold">件/月</span>
+                </div>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                <span>每日門檻僅需</span>
+                <span class="font-bold text-slate-700" id="bepDailyDisplay">約 1 件/日</span>
+              </div>
+            </div>
+
+            <!-- KPI 2: 損益兩平營業額 -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-xs font-medium text-slate-500">
+                  <span>損益兩平營業額</span>
+                  <i class="fa-solid fa-coins text-amber-500"></i>
+                </div>
+                <div class="mt-2 flex items-baseline gap-1">
+                  <span class="text-xs font-bold text-slate-400">NT$</span>
+                  <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" id="bepRevenueDisplay">150,000</span>
+                </div>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                <span>維持診所不虧損之最低營收</span>
+                <span class="font-semibold text-sky-700">月保本線</span>
+              </div>
+            </div>
+
+            <!-- KPI 3: 預估月淨利潤 / 虧損 (動態變色) -->
+            <div id="netProfitCard" class="bg-emerald-50/80 p-4 sm:p-5 rounded-2xl border border-emerald-200 shadow-sm flex flex-col justify-between transition-colors duration-300">
+              <div>
+                <div class="flex items-center justify-between text-xs font-semibold" id="netProfitLabel">
+                  <span>預估月淨利潤</span>
+                  <i class="fa-solid fa-arrow-trend-up" id="netProfitIcon"></i>
+                </div>
+                <div class="mt-2 flex items-baseline gap-1">
+                  <span class="text-xs font-bold text-slate-500">NT$</span>
+                  <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-emerald-700" id="netProfitDisplay">+120,000</span>
+                </div>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-emerald-200/60 flex items-center justify-between text-[11px]">
+                <span class="text-slate-500">預估淨利率</span>
+                <span class="font-bold text-emerald-800" id="profitMarginDisplay">40.0%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 安全邊際 (Margin of Safety) 進度條 -->
+          <div class="bg-white px-5 py-3.5 rounded-xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs print-avoid-break">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-slate-800">安全邊際 (Margin of Safety):</span>
+              <span id="mosValueBadge" class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                50.0% (營運體質極健康)
+              </span>
+            </div>
+            <div class="flex-1 max-w-xs w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+              <div id="mosProgressBar" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 50.0%;"></div>
+            </div>
+            <span class="text-[11px] text-slate-500" id="mosTextDetail">
+              目前療程數比兩平點多 <b class="text-slate-800">30</b> 堂
+            </span>
+          </div>
+
+          <!-- 動態損益交叉圖表 (Chart.js) -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4 print-avoid-break">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                  <i class="fa-solid fa-chart-line text-sky-600"></i>
+                  <span>動態損益交叉圖（Break-Even Analysis Chart）</span>
+                </h3>
+                <p class="text-xs text-slate-500 mt-0.5">總營收線與總成本線交叉點即為診所損益平衡臨界點</p>
+              </div>
+              <div class="flex items-center gap-3 text-xs">
+                <span class="inline-flex items-center gap-1.5 font-medium text-slate-600">
+                  <span class="w-3 h-0.5 bg-blue-600 rounded"></span> 總營收線
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-medium text-slate-600">
+                  <span class="w-3 h-0.5 bg-rose-500 rounded"></span> 總成本線
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-medium text-slate-400">
+                  <span class="w-3 h-0.5 bg-slate-400 border-dashed border-b"></span> 固定成本
+                </span>
+              </div>
+            </div>
+
+            <div class="relative w-full h-[280px] sm:h-[340px]">
+              <canvas id="breakEvenChart"></canvas>
+            </div>
+          </div>
+
+          <!-- AI 經營決策建議摘要區 -->
+          <div class="bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-950 rounded-2xl p-5 sm:p-6 text-white border border-indigo-800/50 shadow-md space-y-3 relative overflow-hidden print-avoid-break">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-amber-400 to-indigo-400 flex items-center justify-center text-slate-900 font-extrabold text-xs shadow-sm">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h4 class="text-sm sm:text-base font-bold text-white tracking-wide">
+                  AI 企管決策顧問智能診斷報告
+                </h4>
+              </div>
+              <span class="text-[10px] tracking-wider uppercase px-2 py-0.5 rounded bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 font-semibold">
+                動態即時推演
+              </span>
+            </div>
+
+            <div id="aiAdviceContainer" class="space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed bg-white/5 p-4 rounded-xl border border-white/10 backdrop-blur-xs">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 text-[11px] text-slate-300">
+              <div class="flex items-start gap-1.5 bg-slate-800/60 p-2 rounded-lg border border-slate-700/60">
+                <i class="fa-solid fa-circle-check text-sky-400 mt-0.5 text-xs"></i>
+                <span id="insightMetricPrice">客單價每調升 $500，兩平療程數可下降約 3 堂</span>
+              </div>
+              <div class="flex items-start gap-1.5 bg-slate-800/60 p-2 rounded-lg border border-slate-700/60">
+                <i class="fa-solid fa-circle-check text-indigo-400 mt-0.5 text-xs"></i>
+                <span id="insightMetricFixed">固定成本每降 1 萬，兩平銷售額減少約 12,500 元</span>
+              </div>
+              <div class="flex items-start gap-1.5 bg-slate-800/60 p-2 rounded-lg border border-slate-700/60">
+                <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 text-xs"></i>
+                <span id="insightMetricMargin">邊際貢獻率高達 80%，行銷引流將帶來極高獲利槓桿</span>
+              </div>
+            </div>
+          </div>
+
+        </section>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 頁籤 2：促銷折價與多情境壓力測試                         -->
+    <!-- ========================================================= -->
+    <div id="tabPanel2" role="tabpanel" aria-labelledby="tabBtn2" class="tab-panel hidden space-y-6 print-break-before">
+
+      <!-- 當前基準參數快速同步條 -->
+      <div class="bg-white rounded-2xl p-4 sm:px-6 border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-3 print-avoid-break">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800">
+          <i class="fa-solid fa-link text-indigo-500"></i>
+          <span>目前基準參數（同步自試算面板）：</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs">
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold">
+            售價 P: <strong id="syncPriceBadge" class="text-slate-900">NT$ 5,000</strong>
           </span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold">
+            變動成本 VC: <strong id="syncVcBadge" class="text-slate-900">NT$ 1,000</strong>
+          </span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold">
+            固定成本 FC: <strong id="syncFcBadge" class="text-slate-900">NT$ 120,000</strong>
+          </span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold">
+            月銷量 Q: <strong id="syncVolumeBadge" class="text-slate-900">60 堂</strong>
+          </span>
+          <button id="jumpToTab1Btn" class="text-xs font-bold text-sky-600 hover:text-sky-800 underline underline-offset-2 cursor-pointer no-print">
+            調整參數 →
+          </button>
+        </div>
+      </div>
+
+      <!-- 模組 A：三大營運情境（樂觀 / 基準 / 悲觀）壓力測試對照表 -->
+      <section class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5 print-avoid-break">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[11px] font-extrabold">模組 A</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+                三大營運情境（樂觀 / 基準 / 悲觀）壓力測試對照表
+              </h3>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">
+              模擬景氣波動、旺季爆量與通膨成本衝擊下，診所營收、總成本、淨利潤與損益兩平點之抗壓極限
+            </p>
+          </div>
+          <span class="text-[11px] font-semibold text-slate-400">CSO 營運壓力測試模型</span>
         </div>
 
-        <div class="space-y-5">
-          <!-- 參數 1: 預設商品平均售價 (P) -->
-          <div class="space-y-2 p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/70 transition-all focus-within:border-sky-300 focus-within:bg-sky-50/20">
-            <div class="flex items-center justify-between">
-              <label for="priceInput" class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-                <i class="fa-solid fa-tag text-sky-500"></i>
-                <span>療程商品平均售價 (P)</span>
-              </label>
-              <div class="flex items-center gap-1">
-                <span class="text-xs text-slate-400 font-medium">NT$</span>
-                <input type="number" id="priceInput" min="500" max="50000" step="100" value="5000" class="w-28 text-right font-bold text-slate-900 bg-white border border-slate-300 rounded-md px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
-              </div>
-            </div>
-            <input type="range" id="priceSlider" min="500" max="20000" step="100" value="5000">
-            <div class="flex justify-between text-[11px] text-slate-400">
-              <span>NT$ 500</span>
-              <span class="text-slate-500 font-medium">微整注射 / 輕醫美單次療程均價</span>
-              <span>NT$ 20,000</span>
-            </div>
-          </div>
-
-          <!-- 參數 2: 預設商品單位變動成本 (VC) -->
-          <div class="space-y-2 p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/70 transition-all focus-within:border-sky-300 focus-within:bg-sky-50/20">
-            <div class="flex items-center justify-between">
-              <label for="vcInput" class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-                <i class="fa-solid fa-syringe text-amber-500"></i>
-                <span>單位變動成本 (VC)</span>
-              </label>
-              <div class="flex items-center gap-1">
-                <span class="text-xs text-slate-400 font-medium">NT$</span>
-                <input type="number" id="vcInput" min="100" max="20000" step="100" value="1000" class="w-28 text-right font-bold text-slate-900 bg-white border border-slate-300 rounded-md px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
-              </div>
-            </div>
-            <input type="range" id="vcSlider" min="100" max="8000" step="100" value="1000">
-            <div class="flex justify-between text-[11px] text-slate-400">
-              <span>NT$ 100</span>
-              <span class="text-slate-500 font-medium">包含醫療器具、原廠針劑耗材與術後修復包</span>
-              <span>NT$ 8,000</span>
-            </div>
-          </div>
-
-          <!-- 參數 3: 預設每月份固定成本 (FC) -->
-          <div class="space-y-2 p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/70 transition-all focus-within:border-sky-300 focus-within:bg-sky-50/20">
-            <div class="flex items-center justify-between">
-              <label for="fcInput" class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-                <i class="fa-solid fa-clinic-medical text-indigo-500"></i>
-                <span>每月固定成本 (FC)</span>
-              </label>
-              <div class="flex items-center gap-1">
-                <span class="text-xs text-slate-400 font-medium">NT$</span>
-                <input type="number" id="fcInput" min="10000" max="2000000" step="5000" value="120000" class="w-32 text-right font-bold text-slate-900 bg-white border border-slate-300 rounded-md px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
-              </div>
-            </div>
-            <input type="range" id="fcSlider" min="20000" max="500000" step="5000" value="120000">
-            <div class="flex justify-between text-[11px] text-slate-400">
-              <span>NT$ 20,000</span>
-              <span class="text-slate-500 font-medium">包含門市租金、全職員工薪資、水電雜費</span>
-              <span>NT$ 500,000</span>
-            </div>
-          </div>
-
-          <!-- 參數 4: 預估月銷售量 (Q) -->
-          <div class="space-y-2 p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/70 transition-all focus-within:border-sky-300 focus-within:bg-sky-50/20">
-            <div class="flex items-center justify-between">
-              <label for="volumeInput" class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-                <i class="fa-solid fa-users text-emerald-500"></i>
-                <span>預估月客療程數 (Q)</span>
-              </label>
-              <div class="flex items-center gap-1">
-                <input type="number" id="volumeInput" min="0" max="2000" step="5" value="60" class="w-24 text-right font-bold text-slate-900 bg-white border border-slate-300 rounded-md px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
-                <span class="text-xs text-slate-400 font-medium">件/月</span>
-              </div>
-            </div>
-            <input type="range" id="volumeSlider" min="5" max="300" step="5" value="60">
-            <div class="flex justify-between text-[11px] text-slate-400">
-              <span>5 堂</span>
-              <span class="text-slate-500 font-medium">每月預估顧客來診施作療程數</span>
-              <span>300 堂</span>
-            </div>
-          </div>
+        <!-- 三欄多維度對比卡片 -->
+        <div id="stressCardsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          <!-- 由 JavaScript 動態渲染樂觀 / 基準 / 悲觀卡片 -->
         </div>
 
-        <!-- 單位毛利結構分析小卡 -->
-        <div class="p-4 rounded-xl bg-gradient-to-br from-slate-50 to-slate-100/90 border border-slate-200 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-700">單位療程獲利結構剖析</span>
-            <span class="text-[10px] text-slate-400">醫美毛利敏感度</span>
+        <!-- Chart.js 三大情境群組長條圖 -->
+        <div class="pt-4 border-t border-slate-100 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-chart-column text-indigo-600"></i>
+                <span>三大情境財務績效與淨利潤對比圖（Grouped Bar Chart）</span>
+              </h4>
+              <p class="text-xs text-slate-500">直觀對比樂觀、基準與悲觀情境下之預估營收、總成本與最終淨利潤高低</p>
+            </div>
           </div>
-          <div class="grid grid-cols-2 gap-3 text-xs">
-            <div class="bg-white p-2.5 rounded-lg border border-slate-200/80">
-              <span class="text-slate-400 block text-[11px]">單位邊際貢獻 (CM)</span>
-              <div class="text-sm font-bold text-slate-800 mt-0.5" id="unitCmDisplay">NT$ 4,000</div>
-              <span class="text-[10px] text-slate-500">每完成 1 堂扣除醫材之淨貢獻</span>
-            </div>
-            <div class="bg-white p-2.5 rounded-lg border border-slate-200/80">
-              <span class="text-slate-400 block text-[11px]">邊際貢獻率 (CM%)</span>
-              <div class="text-sm font-bold text-sky-700 mt-0.5" id="cmRatioDisplay">80.0%</div>
-              <span class="text-[10px] text-slate-500">醫美微整毛利轉化極高效率</span>
-            </div>
+          <div class="relative w-full h-[290px] sm:h-[340px]">
+            <canvas id="scenarioBarChart"></canvas>
           </div>
         </div>
-
       </section>
 
-      <!-- 右側：三大 KPI 卡片、Chart.js 交叉圖表與 AI 決策摘要區 (7 欄寬) -->
-      <section class="lg:col-span-7 space-y-6">
-
-        <!-- 三大核心 KPI 卡片 -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          
-          <!-- KPI 1: 損益兩平銷售量 -->
-          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between text-xs font-medium text-slate-500">
-                <span>損益兩平銷售量</span>
-                <i class="fa-solid fa-scale-balanced text-sky-500"></i>
-              </div>
-              <div class="mt-2 flex items-baseline gap-1.5">
-                <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" id="bepVolumeDisplay">30</span>
-                <span class="text-xs text-slate-500 font-semibold">件/月</span>
-              </div>
-            </div>
-            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-              <span>每日門檻僅需</span>
-              <span class="font-bold text-slate-700" id="bepDailyDisplay">約 1 件/日</span>
-            </div>
-          </div>
-
-          <!-- KPI 2: 損益兩平營業額 -->
-          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between text-xs font-medium text-slate-500">
-                <span>損益兩平營業額</span>
-                <i class="fa-solid fa-coins text-amber-500"></i>
-              </div>
-              <div class="mt-2 flex items-baseline gap-1">
-                <span class="text-xs font-bold text-slate-400">NT$</span>
-                <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" id="bepRevenueDisplay">150,000</span>
-              </div>
-            </div>
-            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-              <span>維持診所不虧損之最低營收</span>
-              <span class="font-semibold text-sky-700">月保本線</span>
-            </div>
-          </div>
-
-          <!-- KPI 3: 預估月淨利潤 / 虧損 (動態變色) -->
-          <div id="netProfitCard" class="bg-emerald-50/80 p-4 sm:p-5 rounded-2xl border border-emerald-200 shadow-sm flex flex-col justify-between transition-colors duration-300">
-            <div>
-              <div class="flex items-center justify-between text-xs font-semibold" id="netProfitLabel">
-                <span>預估月淨利潤</span>
-                <i class="fa-solid fa-arrow-trend-up" id="netProfitIcon"></i>
-              </div>
-              <div class="mt-2 flex items-baseline gap-1">
-                <span class="text-xs font-bold text-slate-500">NT$</span>
-                <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-emerald-700" id="netProfitDisplay">+120,000</span>
-              </div>
-            </div>
-            <div class="mt-3 pt-2.5 border-t border-emerald-200/60 flex items-center justify-between text-[11px]">
-              <span class="text-slate-500">預估淨利率</span>
-              <span class="font-bold text-emerald-800" id="profitMarginDisplay">40.0%</span>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- 安全邊際 (Margin of Safety) 進度條 -->
-        <div class="bg-white px-5 py-3.5 rounded-xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div class="flex items-center gap-2">
-            <span class="font-bold text-slate-800">安全邊際 (Margin of Safety):</span>
-            <span id="mosValueBadge" class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">
-              50.0% (營運體質極健康)
-            </span>
-          </div>
-          <div class="flex-1 max-w-xs w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
-            <div id="mosProgressBar" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 50.0%;"></div>
-          </div>
-          <span class="text-[11px] text-slate-500" id="mosTextDetail">
-            目前療程數比兩平點多 <b class="text-slate-800">30</b> 堂
-          </span>
-        </div>
-
-        <!-- 動態損益交叉圖表 (Chart.js) -->
-        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <div>
-              <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-                <i class="fa-solid fa-chart-line text-sky-600"></i>
-                <span>動態損益交叉圖（Break-Even Analysis Chart）</span>
-              </h3>
-              <p class="text-xs text-slate-500 mt-0.5">總營收線與總成本線交叉點即為診所損益平衡臨界點</p>
-            </div>
-            <div class="flex items-center gap-3 text-xs">
-              <span class="inline-flex items-center gap-1.5 font-medium text-slate-600">
-                <span class="w-3 h-0.5 bg-blue-600 rounded"></span> 總營收線
-              </span>
-              <span class="inline-flex items-center gap-1.5 font-medium text-slate-600">
-                <span class="w-3 h-0.5 bg-rose-500 rounded"></span> 總成本線
-              </span>
-              <span class="inline-flex items-center gap-1.5 font-medium text-slate-400">
-                <span class="w-3 h-0.5 bg-slate-400 border-dashed border-b"></span> 固定成本
-              </span>
-            </div>
-          </div>
-
-          <!-- Canvas 容器 -->
-          <div class="relative w-full h-[280px] sm:h-[340px]">
-            <canvas id="breakEvenChart"></canvas>
-          </div>
-        </div>
-
-        <!-- AI 經營決策建議摘要區 -->
-        <div class="bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-950 rounded-2xl p-5 sm:p-6 text-white border border-indigo-800/50 shadow-md space-y-3 relative overflow-hidden">
-          <div class="flex items-center justify-between flex-wrap gap-2">
+      <!-- 模組 B：促銷折價敏感度分析矩陣（老闆最愛的定價決策器） -->
+      <section class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5 print-avoid-break">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
             <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-amber-400 to-indigo-400 flex items-center justify-center text-slate-900 font-extrabold text-xs shadow-sm">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-              </div>
-              <h4 class="text-sm sm:text-base font-bold text-white tracking-wide">
-                AI 企管決策顧問智能診斷報告
-              </h4>
+              <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-extrabold">模組 B</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+                促銷折價敏感度分析矩陣（定價決策器）
+              </h3>
             </div>
-            <span class="text-[10px] tracking-wider uppercase px-2 py-0.5 rounded bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 font-semibold">
-              動態即時推演
-            </span>
+            <p class="text-xs text-slate-500 mt-1">
+              降價促銷前必算！精算維持「同等總利潤」所需的【促銷補償銷量成長率】，嚴防陷入「賣越多賠越多」的無效促銷陷阱
+            </p>
           </div>
 
-          <!-- 動態建議內容 -->
-          <div id="aiAdviceContainer" class="space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed bg-white/5 p-4 rounded-xl border border-white/10 backdrop-blur-xs">
-            <!-- 由 JavaScript 動態生成 -->
-          </div>
-
-          <!-- 敏感度決策建議清單 -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 text-[11px] text-slate-300">
-            <div class="flex items-start gap-1.5 bg-slate-800/60 p-2 rounded-lg border border-slate-700/60">
-              <i class="fa-solid fa-circle-check text-sky-400 mt-0.5 text-xs"></i>
-              <span id="insightMetricPrice">客單價每調升 $500，兩平療程數可下降約 3 堂</span>
-            </div>
-            <div class="flex items-start gap-1.5 bg-slate-800/60 p-2 rounded-lg border border-slate-700/60">
-              <i class="fa-solid fa-circle-check text-indigo-400 mt-0.5 text-xs"></i>
-              <span id="insightMetricFixed">固定成本每降 1 萬，兩平銷售額減少約 12,500 元</span>
-            </div>
-            <div class="flex items-start gap-1.5 bg-slate-800/60 p-2 rounded-lg border border-slate-700/60">
-              <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 text-xs"></i>
-              <span id="insightMetricMargin">邊際貢獻率高達 80%，行銷引流將帶來極高獲利槓桿</span>
-            </div>
+          <!-- 促銷折扣選擇按鈕群組 -->
+          <div class="flex flex-wrap items-center gap-1.5 no-print">
+            <span class="text-xs font-semibold text-slate-500 mr-1">選擇促銷折數：</span>
+            <button class="discount-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer" data-discount="0.95">95 折</button>
+            <button class="discount-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer" data-discount="0.90">9 折</button>
+            <button class="discount-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer" data-discount="0.85">85 折</button>
+            <button class="discount-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer" data-discount="0.80">8 折</button>
+            <button class="discount-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer" data-discount="0.75">75 折</button>
           </div>
         </div>
 
+        <!-- 紅色「毛利不足警示」橫幅 (打折跌破變動成本時立即跳出) -->
+        <div id="marginWarningBanner" class="hidden rounded-xl bg-rose-50 border-2 border-rose-500 p-4 text-rose-900 flex items-start gap-3 shadow-xs">
+          <div class="w-9 h-9 rounded-lg bg-rose-600 text-white flex items-center justify-center shrink-0 text-base">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <div class="space-y-1">
+            <h4 class="text-sm sm:text-base font-extrabold text-rose-700">
+              🚨 毛利不足警示：折後售價已跌破（或等於）單位變動成本！
+            </h4>
+            <p id="marginWarningDetail" class="text-xs sm:text-sm text-rose-800 leading-relaxed">
+              目前選定的折扣價低於每堂醫材耗材成本，單位邊際貢獻為負值或零，無法透過衝高銷量來維持原有利潤。請立即停止此折扣方案或改採「原價贈送低成本保養品」替代直接折價！
+            </p>
+          </div>
+        </div>
+
+        <!-- 選定折扣即時決策 KPI 卡 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-xs font-semibold text-slate-500 block">促銷方案 / 折後客單價</span>
+            <div class="mt-1.5 flex items-baseline gap-2">
+              <span id="promoDiscountLabel" class="px-2 py-0.5 rounded bg-indigo-600 text-white text-xs font-extrabold">9 折</span>
+              <span id="promoNewPriceDisplay" class="text-xl sm:text-2xl font-extrabold text-slate-900">NT$ 4,500</span>
+            </div>
+            <span id="promoPriceDiffDisplay" class="text-[11px] text-slate-500 mt-1 block">單堂讓利 NT$ 500</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-xs font-semibold text-slate-500 block">折後單位邊際貢獻 (CM)</span>
+            <div class="mt-1.5 text-xl sm:text-2xl font-extrabold text-slate-900" id="promoNewCmDisplay">NT$ 3,500</div>
+            <span id="promoNewCmRatioDisplay" class="text-[11px] text-slate-500 mt-1 block">折後毛利率：77.8%</span>
+          </div>
+
+          <div id="promoGrowthCard" class="p-4 rounded-xl bg-amber-50/80 border border-amber-200">
+            <span class="text-xs font-bold text-amber-900 block">促銷補償銷量成長率</span>
+            <div class="mt-1.5 text-xl sm:text-2xl font-extrabold text-amber-700" id="promoRequiredGrowthDisplay">+14.3%</div>
+            <span class="text-[11px] text-amber-800 mt-1 block">維持相同總利潤之最低銷量增幅</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-sky-50/80 border border-sky-200">
+            <span class="text-xs font-bold text-sky-900 block">促銷後月目標銷量</span>
+            <div class="mt-1.5 flex items-baseline gap-1.5">
+              <span class="text-xl sm:text-2xl font-extrabold text-sky-700" id="promoTargetVolumeDisplay">69</span>
+              <span class="text-xs font-semibold text-sky-700">件/月</span>
+            </div>
+            <span id="promoExtraUnitsDisplay" class="text-[11px] text-sky-800 mt-1 block">每月至少需多做 9 堂才能打平利潤</span>
+          </div>
+        </div>
+
+        <!-- 完整促銷折價敏感度矩陣對照表 -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="py-3 px-4 font-bold">促銷折數</th>
+                <th class="py-3 px-4 font-bold">折後售價</th>
+                <th class="py-3 px-4 font-bold">折後單位邊際貢獻</th>
+                <th class="py-3 px-4 font-bold">維持利潤所需月銷量</th>
+                <th class="py-3 px-4 font-bold">促銷補償銷量成長率</th>
+                <th class="py-3 px-4 font-bold">若銷量不變之利潤衝擊</th>
+              </tr>
+            </thead>
+            <tbody id="promoMatrixBody" class="divide-y divide-slate-200 bg-white">
+              <!-- 由 JavaScript 動態生成 -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- CSO 定價策略建議 -->
+        <div id="promoCsoInsight" class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs sm:text-sm text-indigo-950 leading-relaxed">
+          <!-- 由 JavaScript 動態生成 -->
+        </div>
       </section>
 
     </div>
@@ -463,18 +712,18 @@
   <!-- 頁尾 -->
   <footer class="mt-auto border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500 no-print">
     <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <p>醫美診所商業經營損益兩平（Break-Even）X 獲利敏感度動態試算機 &copy; 專業醫美財務決策模型</p>
+      <p>2.0 商業多情境壓力測試 × 促銷折價決策儀表板 &copy; 企業策略長 (CSO) 決策模型</p>
       <div class="flex items-center gap-4 text-slate-400">
         <span>純前端單一檔案架構</span>
         <span>•</span>
-        <span>免後端依賴</span>
+        <span>Chart.js 雙圖表引擎</span>
         <span>•</span>
-        <span>支援 GitHub Pages 順暢執行</span>
+        <span>支援一鍵商業 PDF 匯出</span>
       </div>
     </div>
   </footer>
 
-  <!-- 試算核心邏輯與 Chart.js 動態渲染 -->
+  <!-- 核心運算邏輯與雙圖表渲染 -->
   <script>
     (function() {
       // 醫美三大市場情境資料庫
@@ -485,9 +734,7 @@
           price: 5000,
           vc: 1000,
           fc: 120000,
-          volume: 60,
-          unitLabel: "堂",
-          fixedNote: "包含門市租金、全職員工薪資、水電雜費"
+          volume: 60
         },
         korea: {
           name: "韓國醫美觀光診所（高階皮膚管理/光電拉提）",
@@ -495,9 +742,7 @@
           price: 12000,
           vc: 3200,
           fc: 350000,
-          volume: 80,
-          unitLabel: "堂",
-          fixedNote: "包含江南區旗艦門市租金、多語翻譯管家薪資、原廠認證設備租賃"
+          volume: 80
         },
         china: {
           name: "中國連鎖輕醫美（抗衰複合套餐）",
@@ -505,11 +750,20 @@
           price: 3800,
           vc: 900,
           fc: 180000,
-          volume: 120,
-          unitLabel: "堂",
-          fixedNote: "包含商場櫃位租金、線上運營推廣基礎費、全職護士薪資"
+          volume: 120
         }
       };
+
+      const DISCOUNT_OPTIONS = [
+        { rate: 0.95, label: "95 折" },
+        { rate: 0.90, label: "9 折" },
+        { rate: 0.85, label: "85 折" },
+        { rate: 0.80, label: "8 折" },
+        { rate: 0.75, label: "75 折" }
+      ];
+
+      let activeDiscount = 0.90;
+      let activeTab = 1;
 
       // DOM 元件
       const priceInput = document.getElementById('priceInput');
@@ -540,10 +794,38 @@
       const projectTitleDisplay = document.getElementById('projectTitleDisplay');
       const currentThemeBadge = document.getElementById('currentThemeBadge');
 
-      let chartInstance = null;
+      // Tab 2 同步顯示與模組 DOM
+      const syncPriceBadge = document.getElementById('syncPriceBadge');
+      const syncVcBadge = document.getElementById('syncVcBadge');
+      const syncFcBadge = document.getElementById('syncFcBadge');
+      const syncVolumeBadge = document.getElementById('syncVolumeBadge');
+      const stressCardsContainer = document.getElementById('stressCardsContainer');
+
+      const marginWarningBanner = document.getElementById('marginWarningBanner');
+      const marginWarningDetail = document.getElementById('marginWarningDetail');
+      const promoDiscountLabel = document.getElementById('promoDiscountLabel');
+      const promoNewPriceDisplay = document.getElementById('promoNewPriceDisplay');
+      const promoPriceDiffDisplay = document.getElementById('promoPriceDiffDisplay');
+      const promoNewCmDisplay = document.getElementById('promoNewCmDisplay');
+      const promoNewCmRatioDisplay = document.getElementById('promoNewCmRatioDisplay');
+      const promoGrowthCard = document.getElementById('promoGrowthCard');
+      const promoRequiredGrowthDisplay = document.getElementById('promoRequiredGrowthDisplay');
+      const promoTargetVolumeDisplay = document.getElementById('promoTargetVolumeDisplay');
+      const promoExtraUnitsDisplay = document.getElementById('promoExtraUnitsDisplay');
+      const promoMatrixBody = document.getElementById('promoMatrixBody');
+      const promoCsoInsight = document.getElementById('promoCsoInsight');
+
+      let breakEvenChart = null;
+      let scenarioBarChart = null;
 
       function formatMoney(num) {
         return Math.round(num).toLocaleString('zh-TW');
+      }
+
+      function formatSignedMoney(num) {
+        const rounded = Math.round(num);
+        const sign = rounded > 0 ? '+' : (rounded < 0 ? '-' : '');
+        return `${sign}NT$ ${Math.abs(rounded).toLocaleString('zh-TW')}`;
       }
 
       // 雙向綁定滑桿與輸入框
@@ -559,10 +841,39 @@
         });
       }
 
-      // 初始化 Chart.js 折線圖
-      function initChart() {
+      // Tab 切換邏輯
+      function switchTab(tabIndex) {
+        activeTab = tabIndex;
+        const tabBtn1 = document.getElementById('tabBtn1');
+        const tabBtn2 = document.getElementById('tabBtn2');
+        const tabPanel1 = document.getElementById('tabPanel1');
+        const tabPanel2 = document.getElementById('tabPanel2');
+
+        if (tabIndex === 1) {
+          tabBtn1.className = "tab-btn flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-slate-900 text-white shadow-sm";
+          tabBtn2.className = "tab-btn flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-100";
+          tabBtn1.setAttribute('aria-selected', 'true');
+          tabBtn2.setAttribute('aria-selected', 'false');
+          tabPanel1.classList.remove('hidden');
+          tabPanel2.classList.add('hidden');
+        } else {
+          tabBtn2.className = "tab-btn flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-slate-900 text-white shadow-sm";
+          tabBtn1.className = "tab-btn flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-100";
+          tabBtn2.setAttribute('aria-selected', 'true');
+          tabBtn1.setAttribute('aria-selected', 'false');
+          tabPanel2.classList.remove('hidden');
+          tabPanel1.classList.add('hidden');
+          if (scenarioBarChart) {
+            scenarioBarChart.resize();
+            scenarioBarChart.update();
+          }
+        }
+      }
+
+      // 初始化 Chart.js 折線圖 (頁籤 1)
+      function initBreakEvenChart() {
         const ctx = document.getElementById('breakEvenChart').getContext('2d');
-        chartInstance = new Chart(ctx, {
+        breakEvenChart = new Chart(ctx, {
           type: 'line',
           data: {
             labels: [],
@@ -606,14 +917,9 @@
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            interaction: {
-              mode: 'index',
-              intersect: false,
-            },
+            interaction: { mode: 'index', intersect: false },
             plugins: {
-              legend: {
-                display: false
-              },
+              legend: { display: false },
               tooltip: {
                 backgroundColor: 'rgba(15, 23, 42, 0.92)',
                 titleFont: { size: 13, weight: 'bold' },
@@ -622,55 +928,30 @@
                 boxPadding: 4,
                 cornerRadius: 8,
                 callbacks: {
-                  title: function(items) {
-                    return `月療程件數: ${Number(items[0].label).toLocaleString()} 件`;
-                  },
-                  label: function(item) {
-                    return ` ${item.dataset.label}: NT$ ${formatMoney(item.raw)}`;
-                  },
-                  afterBody: function(items) {
+                  title: (items) => `月療程件數: ${Number(items[0].label).toLocaleString()} 件`,
+                  label: (item) => ` ${item.dataset.label}: NT$ ${formatMoney(item.raw)}`,
+                  afterBody: (items) => {
                     const rev = items[0]?.raw || 0;
                     const cost = items[1]?.raw || 0;
                     const profit = rev - cost;
-                    const sign = profit >= 0 ? '+' : '';
-                    return `\n診所當量淨損益: ${sign}NT$ ${formatMoney(profit)}`;
+                    return `\n診所當量淨損益: ${formatSignedMoney(profit)}`;
                   }
                 }
               }
             },
             scales: {
               x: {
-                grid: {
-                  color: 'rgba(226, 232, 240, 0.6)'
-                },
-                title: {
-                  display: true,
-                  text: '月療程服務量 (件/月)',
-                  color: '#64748b',
-                  font: { size: 11, weight: '600' }
-                },
-                ticks: {
-                  color: '#64748b',
-                  font: { size: 11 }
-                }
+                grid: { color: 'rgba(226, 232, 240, 0.6)' },
+                title: { display: true, text: '月療程服務量 (件/月)', color: '#64748b', font: { size: 11, weight: '600' } },
+                ticks: { color: '#64748b', font: { size: 11 } }
               },
               y: {
-                grid: {
-                  color: 'rgba(226, 232, 240, 0.6)'
-                },
-                title: {
-                  display: true,
-                  text: '金額 (新台幣 NT$)',
-                  color: '#64748b',
-                  font: { size: 11, weight: '600' }
-                },
+                grid: { color: 'rgba(226, 232, 240, 0.6)' },
+                title: { display: true, text: '金額 (新台幣 NT$)', color: '#64748b', font: { size: 11, weight: '600' } },
                 ticks: {
                   color: '#64748b',
                   font: { size: 11 },
-                  callback: function(value) {
-                    if (value >= 10000) return (value / 10000).toFixed(0) + ' 萬';
-                    return value;
-                  }
+                  callback: (value) => Math.abs(value) >= 10000 ? (value / 10000).toFixed(0) + ' 萬' : value
                 }
               }
             }
@@ -678,12 +959,94 @@
         });
       }
 
-      // 核心計算與畫面更新
+      // 初始化 Chart.js 三大情境群組長條圖 (頁籤 2)
+      function initScenarioBarChart() {
+        const ctx = document.getElementById('scenarioBarChart').getContext('2d');
+        scenarioBarChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['樂觀情境 (Best Case)', '基準情境 (Base Case)', '悲觀情境 (Worst Case)'],
+            datasets: [
+              {
+                label: '預估營收 (Revenue)',
+                data: [0, 0, 0],
+                backgroundColor: 'rgba(59, 130, 246, 0.78)',
+                borderColor: '#2563eb',
+                borderWidth: 1.5,
+                borderRadius: 6
+              },
+              {
+                label: '總成本 (Total Cost)',
+                data: [0, 0, 0],
+                backgroundColor: 'rgba(148, 163, 184, 0.65)',
+                borderColor: '#64748b',
+                borderWidth: 1.5,
+                borderRadius: 6
+              },
+              {
+                label: '淨利潤 (Net Profit)',
+                data: [0, 0, 0],
+                backgroundColor: ['#10b981', '#0284c7', '#f43f5e'],
+                borderColor: ['#059669', '#0369a1', '#e11d48'],
+                borderWidth: 1.5,
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: {
+                  usePointStyle: true,
+                  boxWidth: 10,
+                  font: { size: 12, weight: '600' },
+                  color: '#334155'
+                }
+              },
+              tooltip: {
+                backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                padding: 10,
+                cornerRadius: 8,
+                callbacks: {
+                  label: (item) => ` ${item.dataset.label}: ${formatSignedMoney(item.raw)}`
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: '#334155', font: { size: 12, weight: '700' } }
+              },
+              y: {
+                grid: { color: 'rgba(226, 232, 240, 0.7)' },
+                title: { display: true, text: '金額 (新台幣 NT$)', color: '#64748b', font: { size: 11, weight: '600' } },
+                ticks: {
+                  color: '#64748b',
+                  font: { size: 11 },
+                  callback: (value) => Math.abs(value) >= 10000 ? (value / 10000).toFixed(0) + ' 萬' : value
+                }
+              }
+            }
+          }
+        });
+      }
+
+      // 核心計算與全域更新
       function calculate() {
         const P = Math.max(0, parseFloat(priceInput.value) || 0);
         const VC = Math.max(0, parseFloat(vcInput.value) || 0);
         const FC = Math.max(0, parseFloat(fcInput.value) || 0);
         const Q = Math.max(0, parseFloat(volumeInput.value) || 0);
+
+        // 同步 Tab 2 參數標章
+        syncPriceBadge.textContent = `NT$ ${formatMoney(P)}`;
+        syncVcBadge.textContent = `NT$ ${formatMoney(VC)}`;
+        syncFcBadge.textContent = `NT$ ${formatMoney(FC)}`;
+        syncVolumeBadge.textContent = `${formatMoney(Q)} 堂`;
 
         // 1. 單位邊際貢獻與貢獻率
         const unitCM = P - VC;
@@ -715,7 +1078,6 @@
         const netProfit = totalRevenue - totalCost;
         const profitMargin = totalRevenue > 0 ? (netProfit / totalRevenue) : 0;
 
-        // 獲利翡翠綠 vs 虧損警示紅切換
         if (netProfit >= 0) {
           netProfitCard.className = "bg-emerald-50/90 p-4 sm:p-5 rounded-2xl border border-emerald-200 shadow-sm flex flex-col justify-between transition-colors duration-300";
           netProfitLabel.className = "flex items-center justify-between text-xs font-semibold text-emerald-800";
@@ -734,7 +1096,7 @@
           profitMarginDisplay.textContent = `${(profitMargin * 100).toFixed(1)}%`;
         }
 
-        // 4. 安全邊際 (Margin of Safety)
+        // 4. 安全邊際
         let mosRate = 0;
         let mosUnits = Q - bepVolume;
         if (Q > 0 && bepVolume > 0 && unitCM > 0) {
@@ -773,15 +1135,295 @@
           mosTextDetail.innerHTML = `距損益兩平點尚差 <b class="text-rose-700 font-extrabold">${formatMoney(Math.abs(mosUnits))}</b> 堂，亟需強化老客喚醒或複合包裝`;
         }
 
-        // 5. 更新 AI 經營決策建議摘要區
-        updateAIAdvisory(P, VC, FC, Q, unitCM, cmRatio, bepVolume, bepRevenue, netProfit, profitMargin, mosRate);
+        // 5. 更新 AI 建議 & 折線圖 (Tab 1)
+        updateAIAdvisory(P, VC, FC, Q, unitCM, cmRatio, bepVolume, netProfit, profitMargin, mosRate);
+        updateBreakEvenChart(P, VC, FC, Q, bepVolume);
 
-        // 6. 更新 Chart.js 折線圖
-        updateChart(P, VC, FC, Q, bepVolume);
+        // 6. 更新模組 A：三情境壓力測試 & 長條圖 (Tab 2)
+        updateStressTestingModule(P, VC, FC, Q);
+
+        // 7. 更新模組 B：促銷折價敏感度矩陣 (Tab 2)
+        updatePromotionModule(P, VC, FC, Q);
       }
 
-      // AI 智能醫美決策診斷推演
-      function updateAIAdvisory(P, VC, FC, Q, unitCM, cmRatio, bepVolume, bepRevenue, netProfit, profitMargin, mosRate) {
+      // 模組 A：三大營運情境計算與卡片渲染
+      function updateStressTestingModule(P, VC, FC, Q) {
+        const scenarios = [
+          {
+            id: 'best',
+            title: '樂觀情境 (Best Case)',
+            subtitle: '旺季銷量 +30% × 規模採購進貨成本 -10%',
+            icon: 'fa-rocket',
+            p: P,
+            vc: VC * 0.90,
+            fc: FC,
+            q: Math.round(Q * 1.30),
+            theme: 'emerald'
+          },
+          {
+            id: 'base',
+            title: '基準情境 (Base Case)',
+            subtitle: '維持目前設定售價、成本與月銷量',
+            icon: 'fa-compass',
+            p: P,
+            vc: VC,
+            fc: FC,
+            q: Q,
+            theme: 'sky'
+          },
+          {
+            id: 'worst',
+            title: '悲觀情境 (Worst Case)',
+            subtitle: '淡季銷量 -30% × 原物料與電費成本 +15%',
+            icon: 'fa-cloud-bolt',
+            p: P,
+            vc: VC * 1.15,
+            fc: FC * 1.15,
+            q: Math.round(Q * 0.70),
+            theme: 'rose'
+          }
+        ];
+
+        const chartRevenues = [];
+        const chartCosts = [];
+        const chartProfits = [];
+        const profitColors = [];
+        const profitBorders = [];
+
+        let cardsHtml = '';
+
+        scenarios.forEach((s) => {
+          const rev = s.p * s.q;
+          const totalCost = s.fc + s.vc * s.q;
+          const profit = rev - totalCost;
+          const margin = rev > 0 ? (profit / rev) * 100 : 0;
+          const cm = s.p - s.vc;
+          const bepQ = cm > 0 ? Math.ceil(s.fc / cm) : null;
+          const bepRev = bepQ !== null ? bepQ * s.p : null;
+
+          chartRevenues.push(rev);
+          chartCosts.push(totalCost);
+          chartProfits.push(profit);
+
+          // 風險等級判定與顏色標註
+          let riskBadge = '';
+          let cardBorder = '';
+          let headerBg = '';
+          let profitColorClass = '';
+
+          if (cm <= 0 || profit < 0) {
+            riskBadge = '<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800 border border-rose-300">高風險 / 虧損警戒</span>';
+            cardBorder = 'border-rose-300 bg-rose-50/30';
+            headerBg = 'bg-rose-100/70 text-rose-900';
+            profitColorClass = 'text-rose-600';
+            profitColors.push('rgba(244, 63, 94, 0.88)');
+            profitBorders.push('#e11d48');
+          } else if (bepQ !== null && (s.q - bepQ) / Math.max(1, s.q) < 0.20) {
+            riskBadge = '<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 border border-amber-300">中度風險 / 獲利偏緊</span>';
+            cardBorder = 'border-amber-300 bg-amber-50/30';
+            headerBg = 'bg-amber-100/70 text-amber-900';
+            profitColorClass = 'text-amber-700';
+            profitColors.push('rgba(245, 158, 11, 0.88)');
+            profitBorders.push('#d97706');
+          } else {
+            const isBest = s.id === 'best';
+            riskBadge = isBest
+              ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">低風險 / 獲利爆發</span>'
+              : '<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-100 text-sky-800 border border-sky-300">低風險 / 穩健獲利</span>';
+            cardBorder = isBest ? 'border-emerald-300 bg-emerald-50/30' : 'border-sky-300 bg-sky-50/30';
+            headerBg = isBest ? 'bg-emerald-100/70 text-emerald-900' : 'bg-sky-100/70 text-sky-900';
+            profitColorClass = isBest ? 'text-emerald-700' : 'text-sky-700';
+            profitColors.push(isBest ? 'rgba(16, 185, 129, 0.88)' : 'rgba(2, 132, 199, 0.88)');
+            profitBorders.push(isBest ? '#059669' : '#0369a1');
+          }
+
+          cardsHtml += `
+            <div class="rounded-2xl border ${cardBorder} overflow-hidden flex flex-col justify-between transition-all">
+              <div class="px-4 py-3 ${headerBg} border-b border-slate-200/70">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="text-sm font-extrabold flex items-center gap-1.5">
+                    <i class="fa-solid ${s.icon}"></i>
+                    <span>${s.title}</span>
+                  </h4>
+                  ${riskBadge}
+                </div>
+                <p class="text-[11px] opacity-85 mt-1">${s.subtitle}</p>
+              </div>
+
+              <div class="p-4 space-y-3 text-xs">
+                <div class="flex items-center justify-between text-slate-500 pb-2 border-b border-slate-200/70">
+                  <span>模擬月銷量 / 單位成本</span>
+                  <span class="font-bold text-slate-800">${formatMoney(s.q)} 堂 · VC $${formatMoney(s.vc)}</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div class="bg-white p-2.5 rounded-xl border border-slate-200/80">
+                    <span class="text-[11px] text-slate-400 block">預估營收</span>
+                    <span class="text-sm font-extrabold text-slate-900">NT$ ${formatMoney(rev)}</span>
+                  </div>
+                  <div class="bg-white p-2.5 rounded-xl border border-slate-200/80">
+                    <span class="text-[11px] text-slate-400 block">總成本 (FC+VC)</span>
+                    <span class="text-sm font-extrabold text-slate-700">NT$ ${formatMoney(totalCost)}</span>
+                  </div>
+                </div>
+
+                <div class="bg-white p-3 rounded-xl border border-slate-200/90 flex items-center justify-between">
+                  <div>
+                    <span class="text-[11px] text-slate-400 block">預估月淨利潤</span>
+                    <span class="text-lg font-extrabold ${profitColorClass}">${formatSignedMoney(profit)}</span>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-[11px] text-slate-400 block">淨利率</span>
+                    <span class="text-sm font-bold ${profitColorClass}">${margin.toFixed(1)}%</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-1 text-[11px] text-slate-600">
+                  <span>損益兩平點 (BEP)</span>
+                  <span class="font-bold text-slate-900">
+                    ${bepQ !== null ? `${formatMoney(bepQ)} 堂 (NT$ ${formatMoney(bepRev)})` : '無法兩平 (毛利為負)'}
+                  </span>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        stressCardsContainer.innerHTML = cardsHtml;
+
+        // 更新 Chart.js 群組長條圖
+        if (scenarioBarChart) {
+          scenarioBarChart.data.datasets[0].data = chartRevenues;
+          scenarioBarChart.data.datasets[1].data = chartCosts;
+          scenarioBarChart.data.datasets[2].data = chartProfits;
+          scenarioBarChart.data.datasets[2].backgroundColor = profitColors;
+          scenarioBarChart.data.datasets[2].borderColor = profitBorders;
+          scenarioBarChart.update();
+        }
+      }
+
+      // 模組 B：促銷折價敏感度分析矩陣
+      function updatePromotionModule(P, VC, FC, Q) {
+        const baseCM = P - VC;
+        const baseTotalCM = baseCM * Q;
+        const baseProfit = baseTotalCM - FC;
+
+        // 更新折扣按鈕樣式
+        document.querySelectorAll('.discount-btn').forEach((btn) => {
+          const rate = parseFloat(btn.getAttribute('data-discount'));
+          if (Math.abs(rate - activeDiscount) < 0.001) {
+            btn.className = "discount-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-indigo-600 bg-indigo-600 text-white shadow-xs transition-all cursor-pointer";
+          } else {
+            btn.className = "discount-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-all cursor-pointer";
+          }
+        });
+
+        const selectedOpt = DISCOUNT_OPTIONS.find(d => Math.abs(d.rate - activeDiscount) < 0.001) || DISCOUNT_OPTIONS[1];
+        const newPrice = P * activeDiscount;
+        const priceDiff = P - newPrice;
+        const newCM = newPrice - VC;
+        const newCmRatio = newPrice > 0 ? (newCM / newPrice) * 100 : 0;
+
+        promoDiscountLabel.textContent = selectedOpt.label;
+        promoNewPriceDisplay.textContent = `NT$ ${formatMoney(newPrice)}`;
+        promoPriceDiffDisplay.textContent = `單堂讓利 NT$ ${formatMoney(priceDiff)}`;
+        promoNewCmDisplay.textContent = `NT$ ${formatMoney(newCM)}`;
+        promoNewCmRatioDisplay.textContent = `折後毛利率：${newCmRatio.toFixed(1)}%`;
+
+        // 檢查是否跌破變動成本
+        if (newCM <= 0) {
+          marginWarningBanner.classList.remove('hidden');
+          marginWarningDetail.textContent = `選定「${selectedOpt.label}」後售價為 NT$ ${formatMoney(newPrice)}，已低於或等於單位變動成本 NT$ ${formatMoney(VC)}（折後單位邊際貢獻為 ${formatSignedMoney(newCM)}）。此時銷量越高虧損越慘重，絕對禁止直接現金折價！`;
+
+          promoGrowthCard.className = "p-4 rounded-xl bg-rose-50 border-2 border-rose-400";
+          promoRequiredGrowthDisplay.className = "mt-1.5 text-xl sm:text-2xl font-extrabold text-rose-600";
+          promoRequiredGrowthDisplay.textContent = "毛利不足！";
+          promoTargetVolumeDisplay.textContent = "無法補償";
+          promoExtraUnitsDisplay.textContent = "折後已跌破變動成本，衝量必虧";
+        } else if (baseCM <= 0) {
+          marginWarningBanner.classList.remove('hidden');
+          marginWarningDetail.textContent = `原價尚未高於變動成本（原單位邊際貢獻 NT$ ${formatMoney(baseCM)}），請先於頁籤 1 調整正確的售價與變動成本。`;
+
+          promoGrowthCard.className = "p-4 rounded-xl bg-rose-50 border border-rose-300";
+          promoRequiredGrowthDisplay.className = "mt-1.5 text-xl sm:text-2xl font-extrabold text-rose-600";
+          promoRequiredGrowthDisplay.textContent = "原價虧損";
+          promoTargetVolumeDisplay.textContent = "--";
+          promoExtraUnitsDisplay.textContent = "請先確保原價毛利為正";
+        } else {
+          marginWarningBanner.classList.add('hidden');
+          const growthRate = ((baseCM - newCM) / newCM) * 100;
+          const targetVolume = Math.ceil(Q * (baseCM / newCM));
+          const extraUnits = targetVolume - Q;
+
+          promoGrowthCard.className = "p-4 rounded-xl bg-amber-50/80 border border-amber-200";
+          promoRequiredGrowthDisplay.className = "mt-1.5 text-xl sm:text-2xl font-extrabold text-amber-700";
+          promoRequiredGrowthDisplay.textContent = `+${growthRate.toFixed(1)}%`;
+          promoTargetVolumeDisplay.textContent = formatMoney(targetVolume);
+          promoExtraUnitsDisplay.textContent = `每月至少需多做 ${formatMoney(extraUnits)} 堂才能打平利潤`;
+        }
+
+        // 建立完整折價矩陣表格
+        let rowsHtml = '';
+        DISCOUNT_OPTIONS.forEach((opt) => {
+          const dPrice = P * opt.rate;
+          const dCM = dPrice - VC;
+          const isSelected = Math.abs(opt.rate - activeDiscount) < 0.001;
+          const rowHighlight = isSelected ? 'bg-indigo-50/70 font-semibold' : 'hover:bg-slate-50';
+
+          let targetQText = '';
+          let growthText = '';
+          let profitImpactText = '';
+
+          const profitAtSameQ = dCM * Q - FC;
+          const profitDiff = profitAtSameQ - baseProfit;
+
+          if (dCM <= 0) {
+            targetQText = '<span class="text-rose-600 font-extrabold">無法補償</span>';
+            growthText = '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-extrabold text-[11px]">毛利不足警示</span>';
+            profitImpactText = `<span class="text-rose-600 font-bold">${formatSignedMoney(profitDiff)}</span>`;
+          } else if (baseCM <= 0) {
+            targetQText = '--';
+            growthText = '--';
+            profitImpactText = `<span class="text-rose-600 font-bold">${formatSignedMoney(profitDiff)}</span>`;
+          } else {
+            const gRate = ((baseCM - dCM) / dCM) * 100;
+            const tQ = Math.ceil(Q * (baseCM / dCM));
+            targetQText = `${formatMoney(tQ)} 堂 <span class="text-[11px] text-slate-400">(+${formatMoney(tQ - Q)})</span>`;
+            const badgeColor = gRate >= 50
+              ? 'bg-rose-100 text-rose-800'
+              : (gRate >= 25 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800');
+            growthText = `<span class="px-2 py-0.5 rounded ${badgeColor} font-extrabold text-xs">+${gRate.toFixed(1)}%</span>`;
+            profitImpactText = `<span class="text-rose-600 font-semibold">${formatSignedMoney(profitDiff)}</span>`;
+          }
+
+          rowsHtml += `
+            <tr class="${rowHighlight} transition-colors">
+              <td class="py-3 px-4 font-bold text-slate-900">
+                ${opt.label}
+                ${isSelected ? '<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-indigo-600 text-white">目前檢視</span>' : ''}
+              </td>
+              <td class="py-3 px-4 text-slate-800">NT$ ${formatMoney(dPrice)}</td>
+              <td class="py-3 px-4 ${dCM <= 0 ? 'text-rose-600 font-bold' : 'text-slate-800'}">NT$ ${formatMoney(dCM)}</td>
+              <td class="py-3 px-4 text-slate-800">${targetQText}</td>
+              <td class="py-3 px-4">${growthText}</td>
+              <td class="py-3 px-4">${profitImpactText}</td>
+            </tr>
+          `;
+        });
+        promoMatrixBody.innerHTML = rowsHtml;
+
+        // CSO 定價策略建議
+        if (newCM <= 0 || baseCM <= 0) {
+          promoCsoInsight.innerHTML = `<strong><i class="fa-solid fa-user-tie mr-1"></i>CSO 策略長建議：</strong> 當前價格結構無法承受「${selectedOpt.label}」的直接現金折扣。建議改採<strong>「搭贈低成本高感知服務」</strong>（例如原價購買微整贈送成本僅 NT$ 150 的術後保濕敷料），即可在不侵蝕邊際貢獻的前提下達成促銷誘因。`;
+        } else {
+          const gRate = ((baseCM - newCM) / newCM) * 100;
+          const tQ = Math.ceil(Q * (baseCM / newCM));
+          promoCsoInsight.innerHTML = `<strong><i class="fa-solid fa-user-tie mr-1"></i>CSO 策略長建議：</strong> 若推出<strong>「${selectedOpt.label}」</strong>促銷活動，因為單堂邊際貢獻從 NT$ ${formatMoney(baseCM)} 縮水至 NT$ ${formatMoney(newCM)}，行銷團隊必須確保當月來客量至少成長 <strong>+${gRate.toFixed(1)}%</strong>（達到 <strong>${formatMoney(tQ)} 堂</strong>），診所總淨利才不會不升反降。若評估市場需求彈性不足以支撐此增幅，建議縮小折數或改採儲值綁定方案。`;
+        }
+      }
+
+      // AI 智能醫美決策診斷推演 (頁籤 1)
+      function updateAIAdvisory(P, VC, FC, Q, unitCM, cmRatio, bepVolume, netProfit, profitMargin, mosRate) {
         let adviceHtml = '';
 
         if (unitCM <= 0) {
@@ -852,7 +1494,6 @@
 
         aiAdviceContainer.innerHTML = adviceHtml;
 
-        // 更新敏感度快速指標
         if (unitCM > 0) {
           const deltaPrice = Math.max(100, Math.round(P * 0.1));
           const newBepWithPrice = Math.ceil(FC / (P + deltaPrice - VC));
@@ -863,15 +1504,15 @@
           const revSave = fixedSave / cmRatio;
           insightMetricFixed.textContent = `固定成本每精省 $${formatMoney(fixedSave)}，保本營業額門檻直接降低 $${formatMoney(revSave)} 元`;
 
-          insightMetricMargin.textContent = cmRatio >= 0.7 
+          insightMetricMargin.textContent = cmRatio >= 0.7
             ? `邊際貢獻率高達 ${(cmRatio * 100).toFixed(0)}%，大幅擴張來客量將產生極其爆發性的「利潤乘數效應」`
             : `邊際貢獻率為 ${(cmRatio * 100).toFixed(0)}%，宜落實原廠耗材精準使用，嚴控無效耗損以保證利潤空間`;
         }
       }
 
       // 動態更新折線圖資料
-      function updateChart(P, VC, FC, Q, bepVolume) {
-        if (!chartInstance) return;
+      function updateBreakEvenChart(P, VC, FC, Q, bepVolume) {
+        if (!breakEvenChart) return;
 
         const maxX = Math.max(
           Math.ceil((bepVolume > 0 ? bepVolume : 30) * 2.2),
@@ -892,11 +1533,11 @@
           fixedCostData.push(FC);
         }
 
-        chartInstance.data.labels = labels;
-        chartInstance.data.datasets[0].data = revenueData;
-        chartInstance.data.datasets[1].data = totalCostData;
-        chartInstance.data.datasets[2].data = fixedCostData;
-        chartInstance.update();
+        breakEvenChart.data.labels = labels;
+        breakEvenChart.data.datasets[0].data = revenueData;
+        breakEvenChart.data.datasets[1].data = totalCostData;
+        breakEvenChart.data.datasets[2].data = fixedCostData;
+        breakEvenChart.update();
       }
 
       // 載入商業情境
@@ -906,13 +1547,10 @@
 
         priceInput.value = p.price;
         priceSlider.value = p.price;
-
         vcInput.value = p.vc;
         vcSlider.value = p.vc;
-
         fcInput.value = p.fc;
         fcSlider.value = p.fc;
-
         volumeInput.value = p.volume;
         volumeSlider.value = p.volume;
 
@@ -938,19 +1576,33 @@
         bindTwoWay(volumeSlider, volumeInput, calculate);
 
         document.getElementById('resetBtn').addEventListener('click', () => {
+          activeDiscount = 0.90;
           loadPreset('taiwan');
         });
 
         document.querySelectorAll('.scenario-pill').forEach(btn => {
           btn.addEventListener('click', function() {
-            const theme = this.getAttribute('data-theme');
-            loadPreset(theme);
+            loadPreset(this.getAttribute('data-theme'));
+          });
+        });
+
+        document.getElementById('tabBtn1').addEventListener('click', () => switchTab(1));
+        document.getElementById('tabBtn2').addEventListener('click', () => switchTab(2));
+        document.getElementById('jumpToTab1Btn').addEventListener('click', () => switchTab(1));
+
+        document.querySelectorAll('.discount-btn').forEach(btn => {
+          btn.addEventListener('click', function() {
+            activeDiscount = parseFloat(this.getAttribute('data-discount'));
+            calculate();
           });
         });
       }
 
       document.addEventListener('DOMContentLoaded', () => {
-        initChart();
+        const now = new Date();
+        document.getElementById('printTimestamp').textContent = `產出日期：${now.toLocaleDateString('zh-TW')} ${now.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' })}`;
+        initBreakEvenChart();
+        initScenarioBarChart();
         setupEvents();
         calculate();
       });
